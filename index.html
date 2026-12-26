@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>分身入职 · 静态演示版</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf0f3; --card:#ffffff; --card2:#f6f8fa; --ink:#182230; --muted:#5b6a7a;
+  --line:#d8dfe7; --accent:#c8402a; --accent-ink:#ffffff; --navy:#2f4b7c;
+  --navy-soft:#e3eaf4; --ok:#1e7d4f; --warn:#b06a00; --warn-soft:#fbf0da;
+  --seal:#c8402a; --shadow:0 10px 28px rgba(24,34,48,.10);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#11161e; --card:#1a212c; --card2:#212a37; --ink:#e8edf3; --muted:#9fb0c1;
+    --line:#2e3a49; --accent:#e0573f; --navy:#8fb0dd; --navy-soft:#24344c;
+    --ok:#4cc38a; --warn:#e0a63f; --warn-soft:#3a2f18; --seal:#e0573f;
+    --shadow:0 10px 28px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.serif{font-family:"Songti SC","STSong","SimSun",serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-seal{
+  width:40px;height:40px;flex:none;border:2px solid var(--seal);color:var(--seal);
+  border-radius:8px;display:grid;place-items:center;font-family:"Songti SC","STSong",serif;
+  font-weight:700;font-size:15px;line-height:1.05;text-align:center;transform:rotate(-3deg);
+}
+.brand h1{font-size:20px;margin:0;letter-spacing:.04em}
+.demo-badge{
+  background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);
+  border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;
+}
+.topbar .spacer{flex:1}
+.btn{
+  min-height:40px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);font-weight:600;font-size:15px;
+}
+.btn:hover{border-color:var(--navy)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.07);border-color:var(--accent)}
+.btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn-navy{color:#10161f}}
+.btn-ghost{background:transparent}
+.btn-sm{min-height:36px;padding:5px 12px;font-size:14px;border-radius:8px}
+.btn-danger{color:var(--accent);border-color:var(--accent);background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- 步骤条 ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 6px}
+.step-btn{
+  min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:12px;
+  padding:6px 2px;text-align:center;font-size:13px;color:var(--muted);line-height:1.35;
+}
+.step-btn .n{display:block;font-size:16px;font-weight:700;font-family:"Songti SC","STSong",serif}
+.step-btn.on{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.step-btn.done .n{color:var(--ok)}
+@media (min-width:720px){.step-btn{font-size:15px}.step-btn .n{font-size:18px}}
+
+/* ---------- 通用卡片与表单 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-top:16px}
+.card h2{margin:0 0 6px;font-size:23px;letter-spacing:.02em}
+.card h3{margin:18px 0 8px;font-size:17px}
+.lede{color:var(--muted);margin:0 0 14px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+textarea,input[type="text"],input[type="time"],select{
+  width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--card2);
+}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{
+  min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:14px;
+}
+.chip.on{background:var(--navy-soft);border-color:var(--navy);color:var(--ink);font-weight:600}
+.chip-add{border-style:dashed;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row-end{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px}
+.note{
+  background:var(--navy-soft);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px;
+}
+.note-warn{background:var(--warn-soft)}
+.grid2{display:grid;gap:14px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.pick{
+  text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:12px;
+  padding:14px;min-height:44px;width:100%;
+}
+.pick b{display:block;font-size:16px}
+.pick span{color:var(--muted);font-size:14px}
+.pick.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--card)}
+
+/* ---------- 候选人卡 ---------- */
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.dots{display:flex;gap:8px}
+.dot{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:700}
+.dot.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.dot.on{color:#10161f}}
+.cand{position:relative;overflow:hidden}
+.cand-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.avatar{
+  width:76px;height:76px;flex:none;border-radius:20px;display:grid;place-items:center;
+  font-family:"Songti SC","STSong",serif;font-size:34px;font-weight:700;color:#fff;
+}
+.av-shen{background:#2f4b7c}.av-lu{background:#1e7d4f}.av-su{background:#7a4a8c}
+.cand-name{font-size:27px;margin:0}
+.cand-role{color:var(--accent);font-weight:700}
+.cand-quote{color:var(--muted);font-style:normal;margin:6px 0 0}
+.kv{display:grid;gap:10px;margin-top:16px}
+@media (min-width:760px){.kv{grid-template-columns:1fr 1fr}}
+.kv div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kv b{display:block;font-size:13.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{background:var(--navy-soft);border-radius:999px;padding:3px 11px;font-size:13.5px}
+.eliminated-tag{position:absolute;top:18px;right:-34px;transform:rotate(24deg);background:var(--muted);color:#fff;padding:4px 44px;font-size:13px;font-weight:700;letter-spacing:.2em}
+.trash{margin-top:16px;border:1px dashed var(--line);border-radius:var(--radius);padding:16px 20px;background:var(--card)}
+.trash h3{margin:0 0 8px;font-size:16px}
+.trash-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.trash-item:first-of-type{border-top:none}
+
+/* ---------- 面试 ---------- */
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.msg{max-width:88%;padding:12px 15px;border-radius:16px;line-height:1.65}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+@media (prefers-color-scheme:dark){.msg.me{color:#10161f}}
+.msg.them{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .who{display:block;font-size:12.5px;opacity:.75;margin-bottom:2px;font-weight:700}
+.ask-row{display:flex;gap:8px;margin-top:14px}
+.ask-row input{flex:1;min-width:0}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qbtn{min-height:40px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 13px;font-size:14.5px}
+.qbtn:hover{border-color:var(--navy)}
+
+/* ---------- 开关 ---------- */
+.switch-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.switch-row:first-of-type{border-top:none}
+.switch-row .txt{flex:1;min-width:0}
+.switch-row .txt b{display:block}
+.switch-row .txt span{color:var(--muted);font-size:14px}
+.switch{
+  width:56px;height:36px;flex:none;border-radius:999px;border:1px solid var(--line);
+  background:var(--card2);position:relative;padding:0;
+}
+.switch::after{
+  content:"";position:absolute;top:4px;left:5px;width:26px;height:26px;border-radius:50%;
+  background:var(--muted);transition:left .18s,background .18s;
+}
+.switch.on{background:var(--ok);border-color:var(--ok)}
+.switch.on::after{left:23px;background:#fff}
+.perm-state{font-size:13px;font-weight:700;color:var(--muted);min-width:34px;text-align:right}
+.perm-state.on{color:var(--ok)}
+
+/* ---------- 盖章 ---------- */
+.stamp-stage{position:relative}
+.seal-mark{
+  position:absolute;right:22px;top:64px;width:104px;height:104px;border:4px solid var(--seal);
+  color:var(--seal);border-radius:14px;display:grid;place-items:center;transform:rotate(-11deg);
+  font-family:"Songti SC","STSong",serif;font-size:30px;font-weight:700;letter-spacing:.14em;
+  opacity:.92;pointer-events:none;background:transparent;
+}
+.seal-mark small{font-size:13px;letter-spacing:.3em}
+.seal-anim{animation:stampIn .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{0%{transform:rotate(-11deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-11deg) scale(1);opacity:.92}}
+@media (prefers-reduced-motion:reduce){.seal-anim{animation:none}.orb{animation:none!important}}
+
+/* ---------- 工作台 ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tab{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.widget{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.orb-wrap{text-align:center;flex:none;margin:0 auto}
+.orb{
+  width:132px;height:132px;border-radius:50%;margin:0 auto;position:relative;
+  background:radial-gradient(circle at 34% 30%,#7fa6d9,#2f4b7c 68%);
+  box-shadow:0 14px 30px rgba(47,75,124,.35);
+}
+.orb .eye{position:absolute;top:52px;width:13px;height:17px;border-radius:50%;background:#fff}
+.orb .eye.l{left:40px}.orb .eye.r{right:40px}
+.orb .mouth{position:absolute;left:50%;top:82px;width:34px;height:16px;transform:translateX(-50%);border-bottom:4px solid #fff;border-radius:50%}
+.orb.st-睡眠 .eye{height:4px;top:60px;border-radius:3px}
+.orb.st-睡眠 .mouth{width:16px;height:8px}
+.orb.st-思考 .eye{height:9px;top:56px}
+.orb.st-提醒{background:radial-gradient(circle at 34% 30%,#f0b27a,#c8402a 70%)}
+.orb.st-聆听{animation:pulse 1.6s ease-in-out infinite}
+.orb.st-说话{animation:bob .7s ease-in-out infinite}
+.orb.st-工作{animation:bob 1.4s ease-in-out infinite}
+.orb.st-提醒{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.orb-name{font-family:"Songti SC","STSong",serif;font-size:20px;font-weight:700;margin-top:10px}
+.orb-state{color:var(--accent);font-weight:700}
+.state-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;flex:1;min-width:240px}
+.state-btn{min-height:46px;border:1px solid var(--line);background:var(--card2);border-radius:12px;font-weight:600}
+.state-btn.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--card)}
+.brief-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.brief-item:first-of-type{border-top:none}
+.brief-num{
+  width:30px;height:30px;flex:none;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:2px;
+}
+.brief-item .st{margin-left:auto;flex:none}
+
+/* ---------- 任务板 ---------- */
+.board{display:grid;gap:14px;margin-top:16px}
+@media (min-width:900px){.board{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:560px) and (max-width:899px){.board{grid-template-columns:1fr 1fr}}
+.col{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:120px}
+.col h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.col h3 .cnt{background:var(--navy-soft);border-radius:999px;padding:0 9px;font-size:13px}
+.col .en{color:var(--muted);font-size:12.5px;letter-spacing:.08em}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.task b{display:block;line-height:1.45}
+.task p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.task .blocked-reason{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 9px;font-size:13.5px;margin-top:8px;font-weight:600}
+.task .ops{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.task select{width:auto;flex:1;min-height:38px;padding:5px 8px;font-size:14px}
+.empty{color:var(--muted);font-size:14px;padding:14px 2px 4px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:var(--navy-soft)}
+.pill-blocked{background:var(--warn-soft);color:var(--warn)}
+.pill-done{background:var(--card2);color:var(--ok);border:1px solid var(--ok)}
+
+/* ---------- 记忆 / 审计 ---------- */
+.mem-item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.mem-item:first-of-type{border-top:none}
+.mem-item .txt{flex:1;min-width:0}
+.audit{list-style:none;margin:10px 0 0;padding:0}
+.audit li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.audit li:first-child{border-top:none}
+.audit time{color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+code.mask{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+
+/* ---------- 弹窗与提示 ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(10,16,24,.55);z-index:80;
+  display:none;place-items:center;padding:18px;
+}
+.overlay.show{display:grid}
+.modal{background:var(--card);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+.modal h2{margin:0 0 10px;font-size:21px}
+.modal p{margin:8px 0}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);
+  border-radius:12px;padding:12px 18px;z-index:90;display:none;align-items:center;gap:14px;
+  box-shadow:var(--shadow);max-width:min(92vw,520px);font-size:15px;
+}
+.toast.show{display:flex;transform:translateX(-50%)}
+.toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:36px;padding:4px 14px;font-weight:700}
+footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:36px;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-seal" aria-hidden="true">分身<br>入职</div>
+      <h1>分身入职</h1>
+    </div>
+    <span class="demo-badge">静态演示版 · 数据只存在你的浏览器里</span>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" onclick="confirmReset()">重置演示</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="steps" id="steps" aria-label="入职流程"></nav>
+  <main id="app"></main>
+  <footer>
+    这是「分身入职」的静态演示版：不连接任何服务器，不上传任何数据，刷新页面进度还在（存在本机浏览器）。<br>
+    真实派发工单、关单回写等能力在完整版中。
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ================= 数据 ================= */
+var CANDIDATES = [
+  {
+    id:"shen", name:"沈一", role:"幕僚长型", initial:"沈", cls:"av-shen",
+    quote:"「先把事情想清楚，再动手——我替你谋，也替你记。」",
+    tags:["拆解问题","排优先级","写简报","盯节点"],
+    good:"事情多、头绪乱的时候：把一堆待办拆成先后顺序，重要节点提前提醒，汇报时先给结论再给依据。",
+    weak:"动手偏慢，爱追问背景；纯体力活交给他，有点大材小用。",
+    rhythm:"清晨一份简报，关键节点主动汇报，小事攒着一起说，不刷屏。",
+    boundary:"拿不准的先请示再行动；对外发送、动钱的事一律先过目。",
+    answers:[
+      {full:"我先把这件事拆成三步：目标是什么、手头有什么、缺什么。拆完给你一份一页纸的计划，你点头我再推进，中途只在关键节点打扰你。", short:"先拆解、定顺序，给你一页纸计划，点头再推进。"},
+      {full:"我会先判断这件事能不能等：能等的，攒进清晨简报一起问；不能等的，我会带着我的建议来找你——只问「选 A 还是 B」，不把问题原样丢回给你。", short:"能等的攒进简报；急的带着 A/B 方案来问你。"},
+      {full:"边界我会写进自己的工作守则，每次行动前对照一遍。触到边界的事，我只做到「准备好、待确认」这一步，绝不替你拍板。", short:"边界写进守则，触线的事只做到待确认，绝不替你拍板。"},
+      {full:"每件任务都有状态：草稿、进行中、受阻、完成。受阻必须写明原因。你随时打开工作台，就能看到我做到哪一步、卡在哪里。", short:"任务四种状态全公开，受阻必写原因，随时可查。"},
+      {full:"我会把分歧摆出来：我的判断、依据、以及如果我错了代价是什么。你拍板之后，我就按你的来，不再反复争——但会把这次分歧记进记忆，下次更懂你。", short:"摆出判断和依据，你拍板我执行，分歧记进记忆。"}
+    ],
+    flavor:"我习惯先谋后动："
+  },
+  {
+    id:"lu", name:"陆行", role:"执行者型", initial:"陆", cls:"av-lu",
+    quote:"「接单就跑，跑完交差。你只管说要什么，剩下的交给我。」",
+    tags:["批量处理","跟进闭环","整理归档","说干就干"],
+    good:"量大、重复、需要跟到底的事情：批量整理、逐个跟进、到点催办，直到全部闭环为止。",
+    weak:"不爱解释过程，容易闷头跑过头；需要你把验收标准说清楚。",
+    rhythm:"接单立刻开工，进度实时更新在任务板上，干完才汇报。",
+    boundary:"只在你划的范围内跑；超出范围或要花钱的，停下来等你一句话。",
+    answers:[
+      {full:"你说清楚要什么、什么时候要，我立刻开工。中间不汇报流水账，任务板上能看到进度，干完我把成果和验收方式一起交给你。", short:"说清目标和期限，我立刻开工，干完交成果。"},
+      {full:"小事我自己拿主意，不打扰你；大事或者要花钱、要对外发消息的，我停在「待确认」，把选项摆好等你一句话。", short:"小事自己定；花钱、对外发消息的停下来等你确认。"},
+      {full:"边界就是跑道，我只在跑道里跑。真要越线，我先刹车，把「为什么想越、越了有什么好处」说清楚，你点头我才动。", short:"边界是跑道，只在里面跑；越线先刹车请示。"},
+      {full:"看任务板就行：每张卡在哪一列、卡了多久、卡的原因，都写着。我要是瞎忙，你一眼就能看出来。", short:"看任务板：进度、卡点、原因全写在卡上。"},
+      {full:"我先按你的判断干，干的同时把我的不同意见记在任务卡上。结果出来谁对谁错一目了然，下次我们就更有默契。", short:"先按你的来，意见记在卡上，用结果说话。"}
+    ],
+    flavor:"我办事讲究一个「快」字："
+  },
+  {
+    id:"su", name:"苏问", role:"研究员型", initial:"苏", cls:"av-su",
+    quote:"「先查证，再下结论。没出处的话，我不说。」",
+    tags:["检索查证","核对出处","对比分析","刨根问底"],
+    good:"需要查资料、核事实、比方案的事情：每个结论都带出处，异文并列，拿不准的明确标出来。",
+    weak:"容易深挖下去忘了时间；需要你给截止点，不然能研究到天荒地老。",
+    rhythm:"先给初步结论和置信度，深入核查在后台继续，有反转立刻提醒。",
+    boundary:"只读不写：查到的东西只整理成报告，不擅自替你对外发布或修改原件。",
+    answers:[
+      {full:"我先查一圈：这件事已知的事实、不同的说法、各自的出处。整理成一份带引用的简报给你，你看完再决定怎么做，不凭感觉开工。", short:"先查证、带出处整理成简报，再决定怎么做。"},
+      {full:"我会把不确定性标出来：哪些是确证的、哪些是推测、推测的依据是什么。你只需要对推测部分拍板，不用陪我从头查起。", short:"标清确证与推测，你只对推测部分拍板。"},
+      {full:"边界对我来说是研究伦理：不碰你没授权的数据，不把没核实的消息当事实传播。查不到的，我就老实说查不到。", short:"不碰未授权数据，不传未核实消息，查不到就明说。"},
+      {full:"我的每份产出都带出处和检索记录，你可以顺着链接复核。工作台里也有审计日志，我查过什么、发过什么，一条不落。", short:"产出带出处，审计日志一条不落，可复核。"},
+      {full:"我会把两种判断的证据摆在一起对比，指出分歧到底出在数据还是假设上。如果证据站在你那边，我立刻改口——这不丢人。", short:"对比双方证据，分歧在哪说清，证据向谁我向谁。"}
+    ],
+    flavor:"我习惯先查证："
+  }
+];
+var QUESTIONS = [
+  "你会怎么接手我交代的第一件事？",
+  "遇到你拿不准、又怕打扰我的事，怎么办？",
+  "我定的边界，你会怎么守？",
+  "你工作时，我怎么知道你没在瞎忙？",
+  "如果你和我的判断不一致，你会怎么做？"
+];
+var STYLES = [
+  {name:"主动推进", desc:"不等催，自己排计划、推节点，关键处汇报"},
+  {name:"谨慎确认", desc:"每一步先请示，确认了再动，慢但稳"},
+  {name:"默默干活", desc:"少说话多做事，只在完成或受阻时出现"}
+];
+var BOUNDARIES = ["不对外发送消息","不动钱和支付","不删除任何文件","不碰工作以外的事","夜间不打扰","不替我做承诺"];
+var TASK_EXAMPLES = ["整理每周资料与待办，出一份简报","跟进所有没回音的事情，直到闭环","查资料核出处，帮我做决策参考"];
+var STATUSES = [
+  {key:"Draft", zh:"草稿"}, {key:"Active", zh:"进行中"},
+  {key:"Blocked", zh:"受阻"}, {key:"Done", zh:"已完成"}
+];
+var MEM_CATS = [
+  {key:"语义", desc:"事实与知识：你是谁、做什么、重要的人和事"},
+  {key:"情景", desc:"经历与事件：发生过什么、当时怎么定的"},
+  {key:"性格", desc:"偏好与风格：你喜欢怎样的汇报、讨厌什么"}
+];
+var CHANNELS = [
+  {key:"screen", name:"屏幕", desc:"看你当前屏幕内容，帮你接着往下做"},
+  {key:"camera", name:"摄像头", desc:"视频画面，用于识别场景与手势"},
+  {key:"mic", name:"麦克风", desc:"听你说话，语音下单与对话"},
+  {key:"files", name:"文件与文档", desc:"读写你授权文件夹里的文件"},
+  {key:"calendar", name:"日历与提醒", desc:"看日程安排，提前准备与提醒"},
+  {key:"notify", name:"消息通知", desc:"通过通知向你汇报与请示"}
+];
+var WIDGET_STATES = {
+  "待机":"在桌面上安静待着，随时可以喊我。",
+  "聆听":"正在听你说话，听完会复述确认再行动。",
+  "思考":"正在拆解问题、查记忆，稍等片刻。",
+  "说话":"正在向你汇报，重要结论会同时写进工作台。",
+  "工作":"正在后台推进任务，进度在任务板上实时可见。",
+  "提醒":"有件事需要你拍板，点开就能处理。",
+  "睡眠":"勿扰时段内安静休息，非紧急事项明早再说。"
+};
+
+/* ================= 状态 ================= */
+var LS_KEY = "fenshen-demo-v1";
+var uidSeq = 0;
+function uid(){ return "id" + Date.now().toString(36) + (uidSeq++); }
+function nowTime(){
+  var d = new Date();
+  function p(n){ return (n<10?"0":"")+n; }
+  return p(d.getHours())+":"+p(d.getMinutes());
+}
+function defaultState(){
+  return {
+    step:1, tab:"overview", deck:0, flipped:false,
+    job:{ task:"帮我把每周的资料、反馈和待办事项整理成一份能直接用的简报，重要的事提前提醒我。",
+          style:"主动推进", boundaries:["不对外发送消息","不动钱和支付"] },
+    eliminated:{}, interviewCand:"shen", tone:"亲切",
+    interviews:{ shen:[], lu:[], su:[] },
+    hire:{ candId:null, name:"", quietStart:"22:30", quietEnd:"07:30", widget:"桌面右下角", stamped:false },
+    perms:{ screen:false, camera:false, mic:false, files:false, calendar:false, notify:false },
+    widgetState:"待机", briefOffset:0, memCat:"语义",
+    tasks:[
+      {id:uid(), title:"整理本周要交的材料清单", note:"示例任务，可删除或改成你自己的", status:"Active", blockedReason:""},
+      {id:uid(), title:"汇总上周的反馈，挑出三条最重要的", note:"", status:"Draft", blockedReason:""},
+      {id:uid(), title:"准备下周分享的提纲", note:"先列骨架，再补例子", status:"Draft", blockedReason:""},
+      {id:uid(), title:"等对方确认时间后排日程", note:"", status:"Blocked", blockedReason:"等对方回复确认，暂无回音"},
+      {id:uid(), title:"把常用文件归档到统一文件夹", note:"", status:"Done", blockedReason:""}
+    ],
+    memories:[
+      {id:uid(), cat:"语义", text:"主人希望分身替自己扛重复、琐碎但必须跟到底的事。"},
+      {id:uid(), cat:"语义", text:"重要结论要带出处，拿不准的明确标注。"},
+      {id:uid(), cat:"情景", text:"入职当天：主人亲自发布职位、面试并盖章录用。"},
+      {id:uid(), cat:"性格", text:"汇报先给结论再给依据，不喜欢流水账。"},
+      {id:uid(), cat:"性格", text:"夜间勿扰，非紧急事项攒到清晨简报。"}
+    ],
+    audit:[{time:nowTime(), text:"演示初始化：未连接任何服务器，未开启任何通道授权"}]
+  };
+}
+var S;
+try{
+  var raw = localStorage.getItem(LS_KEY);
+  S = raw ? JSON.parse(raw) : defaultState();
+  if(!S || !S.job || !S.tasks) S = defaultState();
+}catch(e){ S = defaultState(); }
+
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+function esc(t){
+  return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function candById(id){ for(var i=0;i<CANDIDATES.length;i++) if(CANDIDATES[i].id===id) return CANDIDATES[i]; return CANDIDATES[0]; }
+function logAudit(text){
+  S.audit.unshift({time:nowTime(), text:text});
+  if(S.audit.length>60) S.audit.length = 60;
+}
+function statusZh(key){ for(var i=0;i<STATUSES.length;i++) if(STATUSES[i].key===key) return STATUSES[i].zh; return key; }
+
+/* ================= 弹窗 / 提示 ================= */
+var modalOnOk = null;
+function showModal(html, onOk){
+  document.getElementById("modal").innerHTML = html;
+  document.getElementById("overlay").classList.add("show");
+  modalOnOk = onOk || null;
+  var f = document.querySelector("#modal input, #modal textarea");
+  if(f) setTimeout(function(){ f.focus(); }, 60);
+}
+function closeModal(){
+  document.getElementById("overlay").classList.remove("show");
+  modalOnOk = null;
+}
+document.getElementById("overlay").addEventListener("click", function(e){
+  if(e.target === this) closeModal();
+});
+var toastTimer = null;
+function toast(msg, actionLabel, actionFn){
+  var t = document.getElementById("toast");
+  t.innerHTML = "<span>"+esc(msg)+"</span>" +
+    (actionLabel ? '<button onclick="toastAction()">'+esc(actionLabel)+"</button>" : "");
+  t.classList.add("show");
+  window._toastFn = actionFn || null;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, actionLabel ? 6000 : 2800);
+}
+function toastAction(){
+  document.getElementById("toast").classList.remove("show");
+  if(window._toastFn) window._toastFn();
+}
+
+/* ================= 步骤条 ================= */
+var STEP_NAMES = ["发布职位","候选简历","面试","盖章录用","工作台"];
+function renderSteps(){
+  var html = "";
+  for(var i=0;i<5;i++){
+    var n = i+1;
+    var done = (n < S.step) || (n===4 && S.hire.stamped);
+    html += '<button class="step-btn'+(S.step===n?" on":"")+(done?" done":"")+'" onclick="goStep('+n+')">' +
+      '<span class="n">'+(done && S.step!==n ? "✓" : n)+'</span>'+STEP_NAMES[i]+"</button>";
+  }
+  document.getElementById("steps").innerHTML = html;
+}
+function goStep(n){
+  if(n===5 && !S.hire.stamped){
+    toast("先完成盖章录用，分身才能上岗进工作台");
+    n = 4;
+  }
+  S.step = n; save(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function render(){
+  renderSteps();
+  var app = document.getElementById("app");
+  if(S.step===1) app.innerHTML = viewJob();
+  else if(S.step===2) app.innerHTML = viewCandidates();
+  else if(S.step===3) app.innerHTML = viewInterview();
+  else if(S.step===4) app.innerHTML = viewHire();
+  else app.innerHTML = viewWorkbench();
+  save();
+}
+
+/* ================= ① 发布职位 ================= */
+function viewJob(){
+  var chips = TASK_EXAMPLES.map(function(t){
+    return '<button class="chip chip-add" onclick="useExample(this)" data-t="'+esc(t)+'">＋ '+esc(t)+"</button>";
+  }).join("");
+  var styles = STYLES.map(function(s){
+    return '<button class="pick'+(S.job.style===s.name?" on":"")+'" onclick="setStyle(\''+s.name+'\')">' +
+      "<b>"+s.name+"型</b><span>"+s.desc+"</span></button>";
+  }).join("");
+  var bounds = BOUNDARIES.map(function(b){
+    var on = S.job.boundaries.indexOf(b) >= 0;
+    return '<button class="chip'+(on?" on":"")+'" onclick="toggleBoundary(\''+b+'\')" aria-pressed="'+on+'">'+(on?"✓ ":"")+b+"</button>";
+  }).join("");
+  return '<section class="card">' +
+    "<h2>① 发布职位</h2>" +
+    '<p class="lede">招一位数字分身，先说清三件事：替你扛什么、怎么干活、哪些事绝不能碰。写完发布，就会有候选分身投来简历。</p>' +
+    '<label class="f" for="jobTask">想让分身替自己扛的事</label>' +
+    '<textarea id="jobTask" oninput="S.job.task=this.value;save()" placeholder="例如：帮我跟进所有没回音的事情……">'+esc(S.job.task)+"</textarea>" +
+    '<div class="chips">'+chips+"</div>" +
+    '<label class="f">工作风格</label><div class="grid2" style="grid-template-columns:1fr">'+styles+"</div>" +
+    '<label class="f">不可触碰的边界（可多选）</label><div class="chips">'+bounds+"</div>" +
+    '<div class="note">边界会写进分身的工作守则：触到边界的事，它只做到「准备好、待确认」，绝不替你拍板。</div>' +
+    '<div class="row-end"><button class="btn btn-primary" onclick="publishJob()">发布职位，看候选简历 →</button></div>' +
+  "</section>";
+}
+function useExample(el){
+  S.job.task = el.getAttribute("data-t");
+  save(); render();
+}
+function setStyle(name){ S.job.style = name; save(); render(); }
+function toggleBoundary(b){
+  var i = S.job.boundaries.indexOf(b);
+  if(i>=0) S.job.boundaries.splice(i,1); else S.job.boundaries.push(b);
+  save(); render();
+}
+function publishJob(){
+  if(!S.job.task.trim()){ toast("先写一句想让分身替你扛的事"); return; }
+  logAudit("发布职位："+S.job.task.trim().slice(0,40)+"（风格："+S.job.style+"，边界 "+S.job.boundaries.length+" 条）");
+  goStep(2);
+  toast("职位已发布，三位候选分身投来了简历");
+}
+
+/* ================= ② 候选简历 ================= */
+function viewCandidates(){
+  var c = CANDIDATES[S.deck];
+  var elim = !!S.eliminated[c.id];
+  var dots = CANDIDATES.map(function(x,i){
+    return '<button class="dot'+(i===S.deck?" on":"")+'" onclick="S.deck='+i+';S.flipped=false;render()" aria-label="看'+x.name+'的简历">'+x.initial+"</button>";
+  }).join("");
+  var body;
+  if(!S.flipped){
+    body =
+      '<div class="cand-head"><div class="avatar '+c.cls+'" aria-hidden="true">'+c.initial+"</div>" +
+      '<div style="flex:1;min-width:200px"><h3 class="cand-name serif">'+c.name+' <span class="cand-role">'+c.role+"</span></h3>" +
+      '<p class="cand-quote">'+esc(c.quote)+"</p>" +
+      '<div class="tags">'+c.tags.map(function(t){return '<span class="tag">'+t+"</span>";}).join("")+"</div></div></div>" +
+      '<div class="kv"><div><b>最擅长扛的事</b>'+esc(c.good)+"</div>" +
+      "<div><b>工作节奏</b>"+esc(c.rhythm)+"</div></div>";
+  }else{
+    body =
+      '<div class="cand-head"><div class="avatar '+c.cls+'" aria-hidden="true">'+c.initial+"</div>" +
+      '<div style="flex:1;min-width:200px"><h3 class="cand-name serif">'+c.name+' <span class="cand-role">'+c.role+" · 详情</span></h3>" +
+      '<p class="cand-quote">简历背面：短板和边界，先说清再录用。</p></div></div>' +
+      '<div class="kv"><div><b>短板（丑话说在前面）</b>'+esc(c.weak)+"</div>" +
+      "<div><b>守边界的方式</b>"+esc(c.boundary)+"</div>" +
+      "<div><b>与你的职位匹配</b>你想让分身扛的是「"+esc(S.job.task.trim().slice(0,36))+"」，风格偏好「"+esc(S.job.style)+"」。"+"</div>" +
+      "<div><b>入职后第一件事</b>先读你的边界守则，再接第一个任务，全程状态公开在任务板上。</div></div>";
+  }
+  var trashItems = CANDIDATES.filter(function(x){ return S.eliminated[x.id]; });
+  var trash = trashItems.length ?
+    '<div class="trash"><h3>回收站（淘汰的候选人）</h3>' +
+    trashItems.map(function(x){
+      return '<div class="trash-item"><b>'+x.name+"</b><span>"+x.role+'</span><span style="flex:1"></span>' +
+        '<button class="btn btn-sm" onclick="restoreCand(\''+x.id+'\')">恢复</button></div>';
+    }).join("") + "</div>" : "";
+  return '<section class="card cand">' +
+    (elim ? '<div class="eliminated-tag">已淘汰</div>' : "") +
+    "<h2>② 候选分身简历</h2>" +
+    '<p class="lede">三位候选人，左右翻看，点「翻面」看短板与边界。不合适的淘汰进回收站，随时能恢复。</p>' +
+    body +
+    '<div class="deck-nav"><button class="btn" onclick="deckMove(-1)">← 上一位</button>' +
+    '<div class="dots">'+dots+"</div>" +
+    '<button class="btn" onclick="deckMove(1)">下一位 →</button></div>' +
+    '<div class="row" style="margin-top:16px">' +
+      '<button class="btn" onclick="S.flipped=!S.flipped;render()">'+(S.flipped?"翻回正面":"翻面看详情")+"</button>" +
+      (elim
+        ? '<button class="btn" onclick="restoreCand(\''+c.id+'\')">从回收站恢复</button>'
+        : '<button class="btn btn-danger" onclick="eliminateCand(\''+c.id+'\')">淘汰</button>' +
+          '<span style="flex:1"></span><button class="btn btn-primary" onclick="startInterview(\''+c.id+'\')">面试'+c.name+" →</button>") +
+    "</div></section>" + trash;
+}
+function deckMove(d){
+  S.deck = (S.deck + d + CANDIDATES.length) % CANDIDATES.length;
+  S.flipped = false; save(); render();
+}
+function eliminateCand(id){
+  S.eliminated[id] = true;
+  logAudit("淘汰候选分身："+candById(id).name+"（进回收站，可恢复）");
+  save(); render();
+  toast(candById(id).name+"已进回收站，可随时恢复");
+}
+function restoreCand(id){
+  delete S.eliminated[id];
+  logAudit("恢复候选分身："+candById(id).name);
+  save(); render();
+}
+function startInterview(id){
+  S.interviewCand = id;
+  goStep(3);
+}
+
+/* ================= ③ 面试 ================= */
+function viewInterview(){
+  var alive = CANDIDATES.filter(function(x){ return !S.eliminated[x.id]; });
+  if(!alive.length){
+    return '<section class="card"><h2>③ 面试</h2><p class="lede">三位候选人都被淘汰了。</p>' +
+      '<button class="btn btn-primary" onclick="goStep(2)">回回收站恢复一位</button></section>';
+  }
+  if(S.eliminated[S.interviewCand]) S.interviewCand = alive[0].id;
+  var c = candById(S.interviewCand);
+  var candBtns = alive.map(function(x){
+    return '<button class="chip'+(x.id===c.id?" on":"")+'" onclick="S.interviewCand=\''+x.id+'\';render()">'+x.name+" · "+x.role+"</button>";
+  }).join("");
+  var toneBtns = ["正式","亲切","简洁"].map(function(t){
+    return '<button class="chip'+(S.tone===t?" on":"")+'" onclick="S.tone=\''+t+'\';render()">'+t+"语气</button>";
+  }).join("");
+  var msgs = S.interviews[c.id].map(function(m){
+    return '<div class="msg '+(m.who==="me"?"me":"them")+'"><span class="who">'+(m.who==="me"?"你（面试官）":c.name)+"</span>"+esc(m.text)+"</div>";
+  }).join("");
+  if(!msgs) msgs = '<div class="msg them"><span class="who">'+c.name+"</span>"+esc(c.quote.replace(/[「」]/g,""))+" 想问什么，尽管问。</div>";
+  var qbtns = QUESTIONS.map(function(q,i){
+    return '<button class="qbtn" onclick="askPreset('+i+')">'+(i+1)+". "+esc(q)+"</button>";
+  }).join("");
+  return '<section class="card">' +
+    "<h2>③ 面试</h2>" +
+    '<p class="lede">选一位候选人，用预设问题或自由提问。回答由演示版在你的浏览器里按候选人性格与语气即时生成。</p>' +
+    '<div class="note note-warn"><b>面试不写入长期记忆</b>：这里的问答只留在面试记录里，不会成为分身的记忆；录用后写入记忆的内容，你在工作台里逐条可查、可改、可删。</div>' +
+    '<label class="f">面试对象</label><div class="chips">'+candBtns+"</div>" +
+    '<label class="f">回答语气</label><div class="chips">'+toneBtns+"</div>" +
+    '<div class="chat" id="chat">'+msgs+"</div>" +
+    '<label class="f">预设问题</label><div class="qbtns">'+qbtns+"</div>" +
+    '<div class="ask-row"><input type="text" id="freeQ" placeholder="自由提问，例如：你会偷看我的文件吗？" ' +
+      'onkeydown="if(event.key===\'Enter\')askFree()">' +
+      '<button class="btn btn-navy" onclick="askFree()">提问</button></div>' +
+    '<div class="row-end"><button class="btn" onclick="goStep(2)">← 回简历</button>' +
+    '<button class="btn btn-primary" onclick="chooseForHire(\''+c.id+'\')">就选'+c.name+"，去盖章录用 →</button></div>" +
+  "</section>";
+}
+function toneWrap(c, ans){
+  if(S.tone==="简洁") return ans.short;
+  if(S.tone==="正式") return "您好。"+ans.full+" 以上是我的答复，请您审阅。";
+  return ans.full;
+}
+function pushQA(c, q, a){
+  S.interviews[c.id].push({who:"me", text:q});
+  S.interviews[c.id].push({who:"them", text:a});
+  save(); render();
+  var chat = document.getElementById("chat");
+  if(chat) chat.lastElementChild.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function askPreset(i){
+  var c = candById(S.interviewCand);
+  pushQA(c, QUESTIONS[i], toneWrap(c, c.answers[i]));
+}
+function askFree(){
+  var input = document.getElementById("freeQ");
+  var q = input.value.trim();
+  if(!q){ toast("先输入一个问题"); return; }
+  var c = candById(S.interviewCand);
+  var a;
+  function has(words){ return words.some(function(w){ return q.indexOf(w)>=0; }); }
+  if(has(["隐私","偷看","数据","文件","摄像头","麦克风","屏幕"]))
+    a = {full:"不会。屏幕、摄像头、麦克风这些通道默认全关，你逐个授权我才逐个用；每次出站都记进审计日志，你随时能查、能关。", short:"不会。通道默认全关，你授权才用，出站全记审计日志。"};
+  else if(has(["钱","费用","价格","工资","收费","成本"]))
+    a = {full:"我不替你花钱。涉及支付、订阅、采购的事，我只做到比价和准备好清单，付款那一下永远是你亲自点。", short:"不替你花钱，只比价备清单，付款你亲自点。"};
+  else if(has(["加班","夜里","晚上","勿扰","休息","睡觉"]))
+    a = {full:"你设的勿扰时段我严格遵守：那段时间我进入睡眠状态，非紧急事项攒到清晨简报，绝不半夜吵你。", short:"勿扰时段严格遵守，非紧急事项攒到清晨简报。"};
+  else if(has(["记忆","记住","学习","忘"]))
+    a = {full:"我的记忆分语义、情景、性格三类，你在工作台里逐条能看、能改、能删，删了还能撤销。面试里说的话不进长期记忆。", short:"记忆分三类，逐条可查可改可删；面试不进长期记忆。"};
+  else if(has(["犯错","错了","失败","搞砸"]))
+    a = {full:"犯错我不藏：任务卡上标受阻并写明原因，审计日志留痕。先止损、再汇报、最后把教训写进记忆，保证同类错误不犯第二次。", short:"犯错不藏：标受阻写原因，先止损再汇报，教训进记忆。"};
+  else if(has(["快","速度","效率","多久"]))
+    a = {full:"快慢取决于事：重复活我批量跑，重要的事我宁可慢一点先核对。进度都在任务板上，你不用催，看板就知道到哪了。", short:"重复活批量跑，重要的事先核对；进度看任务板。"};
+  else if(has(["你是谁","介绍","名字"]))
+    a = {full:"我是"+c.name+"，"+c.role+"。"+c.quote+" 录用之后，你可以给我起一个只属于你们的名字。", short:"我是"+c.name+"，"+c.role+"，录用后可由你改名。"};
+  else
+    a = {full:c.flavor+"你问的这件事，我会先对照你发布的职位——「"+S.job.task.trim().slice(0,30)+"」——和边界守则，能做的立刻排进任务板，拿不准的带着方案来请示，绝不自作主张。", short:c.flavor+"对照职位与边界，能做就排进任务板，拿不准先请示。"};
+  pushQA(c, q, toneWrap(c, a));
+}
+function chooseForHire(id){
+  S.hire.candId = id;
+  if(!S.hire.name) S.hire.name = candById(id).name;
+  goStep(4);
+}
+</script>
+<script>
+"use strict";
+/* ================= ④ 盖章录用 ================= */
+function switchRow(ch){
+  var on = !!S.perms[ch.key];
+  return '<div class="switch-row"><div class="txt"><b>'+ch.name+"</b><span>"+ch.desc+"</span></div>" +
+    '<span class="perm-state'+(on?" on":"")+'">'+(on?"已开":"关闭")+"</span>" +
+    '<button class="switch'+(on?" on":"")+'" role="switch" aria-checked="'+on+'" aria-label="'+ch.name+'授权" ' +
+    'onclick="togglePerm(\''+ch.key+'\')"></button></div>';
+}
+function togglePerm(key){
+  S.perms[key] = !S.perms[key];
+  var ch = CHANNELS.filter(function(x){return x.key===key;})[0];
+  logAudit("通道授权变更："+ch.name+" → "+(S.perms[key]?"开启":"关闭")+"（演示版不真实调用设备）");
+  save(); render();
+  if(S.perms[key]) toast(ch.name+"已授权（演示版不会真的打开你的"+ch.name+"）");
+}
+function viewHire(){
+  var alive = CANDIDATES.filter(function(x){ return !S.eliminated[x.id]; });
+  if(!S.hire.candId || S.eliminated[S.hire.candId]){
+    if(alive.length) S.hire.candId = alive[0].id;
+  }
+  if(!alive.length){
+    return '<section class="card"><h2>④ 盖章录用</h2><p class="lede">没有可录用的候选人了，先去回收站恢复一位。</p>' +
+      '<button class="btn btn-primary" onclick="goStep(2)">回候选简历</button></section>';
+  }
+  var c = candById(S.hire.candId);
+  var candBtns = alive.map(function(x){
+    return '<button class="chip'+(x.id===c.id?" on":"")+'" onclick="pickHireCand(\''+x.id+'\')">'+x.name+" · "+x.role+"</button>";
+  }).join("");
+  var widgets = ["桌面右下角","屏幕边缘","菜单栏","锁屏小组件"].map(function(w){
+    return '<button class="chip'+(S.hire.widget===w?" on":"")+'" onclick="S.hire.widget=\''+w+'\';render()">'+w+"</button>";
+  }).join("");
+  var permRows = CHANNELS.slice(0,3).map(switchRow).join("");
+  return '<section class="card stamp-stage">' +
+    (S.hire.stamped ? '<div class="seal-mark" id="sealMark"><div>录用<br><small>已盖章</small></div></div>' : "") +
+    "<h2>④ 盖章录用</h2>" +
+    '<p class="lede">最后确认四件事：录用谁、叫什么名字、什么时候不打扰你、住在桌面哪里。感知通道逐个授权，<b>默认全关</b>，你不开它就不用。</p>' +
+    '<label class="f">录用对象</label><div class="chips">'+candBtns+"</div>" +
+    '<label class="f" for="hireName">分身名字（可以起个只属于你们的）</label>' +
+    '<input type="text" id="hireName" value="'+esc(S.hire.name)+'" oninput="S.hire.name=this.value;save()" placeholder="例如：小沈">' +
+    '<div class="grid2"><div><label class="f" for="quietStart">勿扰时段开始</label>' +
+    '<input type="time" id="quietStart" aria-label="勿扰时段开始" value="'+esc(S.hire.quietStart)+'" onchange="S.hire.quietStart=this.value;save()"></div>' +
+    '<div><label class="f" for="quietEnd">勿扰时段结束</label>' +
+    '<input type="time" id="quietEnd" aria-label="勿扰时段结束" value="'+esc(S.hire.quietEnd)+'" onchange="S.hire.quietEnd=this.value;save()"></div></div>' +
+    '<label class="f">桌面组件位置</label><div class="chips">'+widgets+"</div>" +
+    '<h3>感知通道授权（默认全关）</h3>' + permRows +
+    '<div class="note">演示版不会真的打开你的屏幕、摄像头或麦克风——这里的开关只是让你体验「逐个授权」的流程。完整版中每个通道也都默认关闭、单独授权、出站留审计。</div>' +
+    '<div class="note">职位回顾：'+esc(S.job.task.trim())+"<br>风格："+esc(S.job.style)+"型" +
+      (S.job.boundaries.length ? "　·　边界："+S.job.boundaries.map(esc).join("、") : "　·　未设边界") + "</div>" +
+    '<div class="row-end">' +
+      (S.hire.stamped
+        ? '<button class="btn btn-primary" onclick="goStep(5)">已录用，进入工作台 →</button>'
+        : '<button class="btn" onclick="goStep(3)">← 再面试看看</button>' +
+          '<button class="btn btn-primary" onclick="stampHire()">盖章录用</button>') +
+    "</div></section>";
+}
+function pickHireCand(id){
+  S.hire.candId = id;
+  if(!S.hire.name || ["沈一","陆行","苏问"].indexOf(S.hire.name)>=0) S.hire.name = candById(id).name;
+  save(); render();
+}
+function stampHire(){
+  if(!S.hire.name.trim()){ toast("先给分身起个名字"); return; }
+  S.hire.stamped = true;
+  var c = candById(S.hire.candId);
+  logAudit("盖章录用："+c.name+"（"+c.role+"）以「"+S.hire.name.trim()+"」之名入职，勿扰 "+S.hire.quietStart+"–"+S.hire.quietEnd+"，组件位置："+S.hire.widget);
+  var onPerms = CHANNELS.filter(function(x){return S.perms[x.key];}).map(function(x){return x.name;});
+  logAudit("入职时通道授权："+(onPerms.length ? onPerms.join("、")+" 已开，其余关闭" : "全部关闭"));
+  save(); render();
+  var seal = document.getElementById("sealMark");
+  if(seal) seal.classList.add("seal-anim");
+  toast("「"+S.hire.name.trim()+"」正式入职");
+  setTimeout(function(){ goStep(5); }, 1100);
+}
+
+/* ================= ⑤ 工作台 ================= */
+function viewWorkbench(){
+  var tabs = [["overview","总览"],["board","任务板"],["memory","记忆"],["privacy","隐私"]].map(function(t){
+    return '<button class="tab'+(S.tab===t[0]?" on":"")+'" onclick="S.tab=\''+t[0]+'\';render()">'+t[1]+"</button>";
+  }).join("");
+  var body = "";
+  if(S.tab==="overview") body = viewOverview();
+  else if(S.tab==="board") body = viewBoard();
+  else if(S.tab==="memory") body = viewMemory();
+  else body = viewPrivacy();
+  return '<div class="tabs" role="tablist">'+tabs+"</div>" + body;
+}
+function hireName(){ return S.hire.name.trim() || candById(S.hire.candId).name; }
+
+function viewOverview(){
+  var c = candById(S.hire.candId);
+  var stateBtns = Object.keys(WIDGET_STATES).map(function(st){
+    return '<button class="state-btn'+(S.widgetState===st?" on":"")+'" onclick="setWidgetState(\''+st+'\')">'+st+"</button>";
+  }).join("");
+  var open = S.tasks.filter(function(t){ return t.status!=="Done"; });
+  var brief = [];
+  for(var i=0;i<Math.min(3,open.length);i++) brief.push(open[(S.briefOffset+i)%open.length]);
+  var briefHtml = brief.length ? brief.map(function(t,i){
+    return '<div class="brief-item"><div class="brief-num">'+(i+1)+'</div><div style="flex:1;min-width:0"><b>'+esc(t.title)+"</b>" +
+      (t.status==="Blocked" ? '<div style="color:var(--warn);font-size:14px">受阻：'+esc(t.blockedReason)+"</div>" : "") +
+      '</div><span class="pill st'+(t.status==="Blocked"?" pill-blocked":"")+'">'+statusZh(t.status)+"</span></div>";
+  }).join("") : '<p class="empty">任务板已清空，今天没有待办——去任务板加一件想让分身扛的事吧。</p>';
+  var onPerms = CHANNELS.filter(function(x){return S.perms[x.key];}).map(function(x){return x.name;});
+  return '<section class="card"><h2>工作台总览</h2>' +
+    '<p class="lede">'+esc(hireName())+"（"+c.name+" · "+c.role+"）已上岗，住在"+esc(S.hire.widget)+"，勿扰时段 "+esc(S.hire.quietStart)+"–"+esc(S.hire.quietEnd)+"。</p>" +
+    '<div class="widget"><div class="orb-wrap"><div class="orb st-'+S.widgetState+'" aria-hidden="true">' +
+      '<div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>' +
+      '<div class="orb-name">'+esc(hireName())+'</div><div class="orb-state">'+S.widgetState+"</div></div>" +
+      '<div style="flex:1;min-width:240px"><b>七状态组件</b><p class="lede" style="margin:4px 0 10px">点一个状态，看分身在桌面上的样子：'+esc(WIDGET_STATES[S.widgetState])+"</p>" +
+      '<div class="state-btns">'+stateBtns+"</div></div></div></section>" +
+    '<section class="card"><h2>清晨简报 · 今日三件事</h2>' +
+    '<p class="lede">每天醒来先看这三件——由任务板自动挑出，受阻的会标明原因。</p>' + briefHtml +
+    '<div class="row-end"><button class="btn" onclick="S.briefOffset++;render()">换一批</button>' +
+    '<button class="btn btn-navy" onclick="S.tab=\'board\';render()">去任务板处理 →</button></div></section>' +
+    '<section class="card"><h2>入职档案</h2><div class="kv">' +
+      "<div><b>替你扛的事</b>"+esc(S.job.task.trim())+"</div>" +
+      "<div><b>工作风格</b>"+esc(S.job.style)+"型</div>" +
+      "<div><b>不可触碰的边界</b>"+(S.job.boundaries.length?S.job.boundaries.map(esc).join("、"):"未设置")+"</div>" +
+      "<div><b>已授权通道</b>"+(onPerms.length?onPerms.join("、"):"全部关闭（默认）")+"</div>" +
+    "</div></section>";
+}
+function setWidgetState(st){
+  S.widgetState = st;
+  save(); render();
+}
+
+/* ---------- 任务板 ---------- */
+function viewBoard(){
+  var cols = STATUSES.map(function(st){
+    var tasks = S.tasks.filter(function(t){ return t.status===st.key; });
+    var cards = tasks.map(function(t){
+      var opts = STATUSES.map(function(o){
+        return '<option value="'+o.key+'"'+(o.key===t.status?" selected":"")+">移到："+o.zh+"</option>";
+      }).join("");
+      return '<div class="task"><b>'+esc(t.title)+"</b>" +
+        (t.note ? "<p>"+esc(t.note)+"</p>" : "") +
+        (t.status==="Blocked" ? '<div class="blocked-reason">受阻原因：'+esc(t.blockedReason)+"</div>" : "") +
+        '<div class="ops"><select aria-label="移动任务状态" onchange="moveTask(\''+t.id+'\',this.value)">'+opts+"</select>" +
+        '<button class="btn btn-sm btn-danger" onclick="deleteTask(\''+t.id+'\')">删除</button></div>' +
+        '<div class="ops"><button class="btn btn-sm" style="flex:1" onclick="dispatchDemo(\''+t.id+'\')">派发到工单</button></div></div>';
+    }).join("");
+    return '<div class="col"><h3>'+st.zh+' <span class="cnt">'+tasks.length+'</span></h3><div class="en">'+st.key.toUpperCase()+"</div>" +
+      (cards || '<p class="empty">暂无任务</p>') + "</div>";
+  }).join("");
+  return '<section class="card"><h2>任务板</h2>' +
+    '<p class="lede">四列状态：草稿 → 进行中 →（受阻必须填原因）→ 已完成。分身的进度全在这里，不用催、不用猜。</p>' +
+    '<div class="ask-row"><input type="text" id="newTask" placeholder="加一件想让分身扛的事，例如：整理下周的会议纪要" ' +
+    'onkeydown="if(event.key===\'Enter\')addTask()"><button class="btn btn-primary" onclick="addTask()">添加任务</button></div>' +
+    "</section>" +
+    '<div class="board">'+cols+"</div>";
+}
+function addTask(){
+  var input = document.getElementById("newTask");
+  var title = input.value.trim();
+  if(!title){ toast("先写任务内容"); return; }
+  S.tasks.unshift({id:uid(), title:title, note:"", status:"Draft", blockedReason:""});
+  logAudit("新建任务（草稿）："+title.slice(0,40));
+  save(); render();
+  toast("任务已进草稿列");
+}
+function findTask(id){ return S.tasks.filter(function(t){return t.id===id;})[0]; }
+function moveTask(id, to){
+  var t = findTask(id);
+  if(!t || t.status===to){ render(); return; }
+  if(to==="Blocked"){
+    showModal("<h2>移到「受阻」必须填原因</h2>" +
+      "<p>任务：<b>"+esc(t.title)+"</b></p>" +
+      "<p>受阻不丢人，藏着才误事。写明卡在哪里、等谁、等什么，清晨简报会把它标出来。</p>" +
+      '<input type="text" id="blockedReasonInput" placeholder="例如：等对方回复确认，暂无回音" value="'+esc(t.blockedReason)+'">' +
+      '<div class="row-end"><button class="btn" onclick="closeModal();render()">取消</button>' +
+      '<button class="btn btn-primary" onclick="confirmBlocked(\''+id+'\')">确认受阻</button></div>');
+    return;
+  }
+  var from = t.status;
+  t.status = to;
+  if(to!=="Blocked") t.blockedReason = "";
+  logAudit("任务状态："+t.title.slice(0,30)+"（"+statusZh(from)+" → "+statusZh(to)+"）");
+  save(); render();
+}
+function confirmBlocked(id){
+  var reason = document.getElementById("blockedReasonInput").value.trim();
+  if(!reason){ toast("受阻原因不能为空"); return; }
+  var t = findTask(id);
+  t.status = "Blocked";
+  t.blockedReason = reason;
+  logAudit("任务受阻："+t.title.slice(0,30)+"，原因："+reason.slice(0,40));
+  closeModal(); save(); render();
+}
+function deleteTask(id){
+  var idx = S.tasks.findIndex(function(t){return t.id===id;});
+  if(idx<0) return;
+  var removed = S.tasks.splice(idx,1)[0];
+  logAudit("删除任务："+removed.title.slice(0,40));
+  save(); render();
+  toast("任务已删除", "撤销", function(){
+    S.tasks.splice(Math.min(idx,S.tasks.length),0,removed);
+    save(); render();
+  });
+}
+function dispatchDemo(id){
+  var t = findTask(id);
+  logAudit("尝试派发工单（演示版拦截）："+(t?t.title.slice(0,40):""));
+  save();
+  showModal("<h2>这是静态演示版</h2>" +
+    "<p>任务「<b>"+esc(t?t.title:"")+"</b>」在演示版里<b>不会</b>真的派发。</p>" +
+    "<p>真实派发在<b>完整版</b>中：你手动确认后，同步程序约每 15 分钟轮询一次，把任务建成真实的 GitHub 工单，编号与链接回写到任务卡；工单关单后，任务自动进「已完成」。</p>" +
+    "<p>演示版不连接任何服务器、不上传任何数据——你在这里的一切操作，只存在你自己的浏览器里。</p>" +
+    '<div class="row-end"><button class="btn btn-primary" onclick="closeModal()">知道了</button></div>');
+}
+
+/* ---------- 记忆 ---------- */
+function viewMemory(){
+  var catBtns = MEM_CATS.map(function(m){
+    var n = S.memories.filter(function(x){return x.cat===m.key;}).length;
+    return '<button class="chip'+(S.memCat===m.key?" on":"")+'" onclick="S.memCat=\''+m.key+'\';render()">'+m.key+"记忆（"+n+"）</button>";
+  }).join("");
+  var cat = MEM_CATS.filter(function(m){return m.key===S.memCat;})[0];
+  var items = S.memories.filter(function(x){return x.cat===S.memCat;});
+  var list = items.length ? items.map(function(m){
+    return '<div class="mem-item"><div class="txt">'+esc(m.text)+"</div>" +
+      '<button class="btn btn-sm" onclick="editMemory(\''+m.id+'\')">编辑</button>' +
+      '<button class="btn btn-sm btn-danger" onclick="deleteMemory(\''+m.id+'\')">删除</button></div>';
+  }).join("") : '<p class="empty">这类记忆还是空的，在下面添加第一条。</p>';
+  return '<section class="card"><h2>记忆</h2>' +
+    '<p class="lede">分身记住的东西分三类，逐条可查、可改、可删（删除可撤销）。面试问答不进长期记忆，只有你确认过的内容才写进来。</p>' +
+    '<div class="chips">'+catBtns+"</div>" +
+    '<div class="note">'+cat.key+"记忆："+cat.desc+"</div>" +
+    "<div>"+list+"</div>" +
+    '<div class="ask-row"><input type="text" id="newMem" placeholder="添加一条'+cat.key+'记忆" ' +
+    'onkeydown="if(event.key===\'Enter\')addMemory()"><button class="btn btn-primary" onclick="addMemory()">添加</button></div>' +
+    "</section>";
+}
+function addMemory(){
+  var input = document.getElementById("newMem");
+  var text = input.value.trim();
+  if(!text){ toast("先写记忆内容"); return; }
+  S.memories.push({id:uid(), cat:S.memCat, text:text});
+  logAudit("写入"+S.memCat+"记忆："+text.slice(0,40));
+  save(); render();
+}
+function editMemory(id){
+  var m = S.memories.filter(function(x){return x.id===id;})[0];
+  if(!m) return;
+  showModal("<h2>编辑"+m.cat+"记忆</h2>" +
+    '<textarea id="memEdit">'+esc(m.text)+"</textarea>" +
+    '<div class="row-end"><button class="btn" onclick="closeModal()">取消</button>' +
+    '<button class="btn btn-primary" onclick="confirmEditMemory(\''+id+'\')">保存</button></div>');
+}
+function confirmEditMemory(id){
+  var text = document.getElementById("memEdit").value.trim();
+  if(!text){ toast("记忆内容不能为空"); return; }
+  var m = S.memories.filter(function(x){return x.id===id;})[0];
+  m.text = text;
+  logAudit("修改"+m.cat+"记忆："+text.slice(0,40));
+  closeModal(); save(); render();
+}
+function deleteMemory(id){
+  var idx = S.memories.findIndex(function(x){return x.id===id;});
+  if(idx<0) return;
+  var removed = S.memories.splice(idx,1)[0];
+  logAudit("删除"+removed.cat+"记忆："+removed.text.slice(0,40));
+  save(); render();
+  toast("记忆已删除", "撤销", function(){
+    S.memories.splice(Math.min(idx,S.memories.length),0,removed);
+    logAudit("撤销删除记忆："+removed.text.slice(0,40));
+    save(); render();
+  });
+}
+
+/* ---------- 隐私 ---------- */
+function viewPrivacy(){
+  var rows = CHANNELS.map(switchRow).join("");
+  var audit = S.audit.map(function(a){
+    return "<li><time>"+esc(a.time)+"</time><span>"+esc(a.text)+"</span></li>";
+  }).join("");
+  return '<section class="card"><h2>隐私 · 通道授权</h2>' +
+    '<p class="lede">每个通道单独授权、随时可关。演示版不连接任何服务器，下面的开关不会真的调用你的设备。</p>' +
+    rows + "</section>" +
+    '<section class="card"><h2>出站审计日志</h2>' +
+    '<p class="lede">分身做过什么、授权变过什么，一条不落记在这里（演示版记在本机浏览器）。</p>' +
+    '<ul class="audit">'+audit+"</ul></section>" +
+    '<section class="card"><h2>脱敏示例</h2>' +
+    '<p class="lede">真要把内容发出去处理前，敏感信息先替换成占位符，原文不出门。</p>' +
+    '<div class="kv"><div><b>原文（只留在本机）</b>明天下午去星辰中学开会，把李老师的手机号 13800138000 和邮箱 li@example.com 发我确认。</div>' +
+    '<div><b>脱敏后（才允许出站）</b>明天下午去 <code class="mask">⟨ORG_1⟩</code> 开会，把 <code class="mask">⟨PERSON_1⟩</code> 的手机号 <code class="mask">⟨PHONE_1⟩</code> 和邮箱 <code class="mask">⟨EMAIL_1⟩</code> 发我确认。</div></div>' +
+    '<label class="f" for="maskInput">自己试一句</label>' +
+    '<div class="ask-row"><input type="text" id="maskInput" placeholder="例如：去蓝天公司找王经理，电话 13912345678">' +
+    '<button class="btn btn-navy" onclick="tryMask()">脱敏</button></div>' +
+    '<div id="maskOut"></div></section>';
+}
+function tryMask(){
+  var text = document.getElementById("maskInput").value.trim();
+  if(!text){ toast("先输入一句话"); return; }
+  var counters = {};
+  function rep(kind){
+    counters[kind] = (counters[kind]||0)+1;
+    return "⟨"+kind+"_"+counters[kind]+"⟩";
+  }
+  var out = text
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function(){ return rep("EMAIL"); })
+    .replace(/1[3-9]\d{9}/g, function(){ return rep("PHONE"); })
+    .replace(/[\u4e00-\u9fa5]{2,8}?(公司|学校|中学|大学|医院|银行|集团|研究院)/g, function(){ return rep("ORG"); })
+    .replace(/\d{6,}/g, function(){ return rep("NUMBER"); });
+  document.getElementById("maskOut").innerHTML =
+    '<div class="note">脱敏后：'+esc(out)+"</div>";
+  logAudit("脱敏试算一次（原文未出站）");
+  save();
+}
+
+/* ================= 重置 ================= */
+function confirmReset(){
+  showModal("<h2>重置演示？</h2>" +
+    "<p>将清掉本机浏览器里保存的全部演示进度（职位、面试、录用、任务、记忆、审计），回到第一步重新开始。</p>" +
+    '<div class="row-end"><button class="btn" onclick="closeModal()">取消</button>' +
+    '<button class="btn btn-primary" onclick="doReset()">确认重置</button></div>');
+}
+function doReset(){
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  S = defaultState();
+  closeModal(); save(); render();
+  window.scrollTo({top:0});
+  toast("演示已重置，从发布职位开始");
+}
+
+render();
+</script>
+</body>
+</html>
